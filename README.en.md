@@ -109,23 +109,71 @@ flowchart LR
 
 ## Case Gallery (6 Real Anonymized Examples)
 
-All examples are anonymized and exclude copyrighted `.pptx`/`.pdf` originals. Each folder includes process notes, before/after comparisons, full contact sheets, and build scripts. See [examples/README.md](examples/README.md).
+All examples are anonymized and exclude copyrighted `.pptx`/`.pdf` originals. Click any preview image or title to inspect the full process notes, before/after comparisons, and build scripts. See [examples/README.md](examples/README.md).
 
-| # | Directory | Scenario & Scale | Highlights |
-|---|---|---|---|
-| **01** ⭐ | [`examples/01-literature-group-meeting/`](examples/01-literature-group-meeting/) | **Lab Group Meeting Paper Talk · 10 slides (Flagship · Start Here)** | Context isolation + claim-first outline + title-only storyline + figure-first layout + on-demand citations; includes HD before/after, anti-pattern sample & full build script |
-| 02 | [`examples/02-course-summary/`](examples/02-course-summary/) | Graduate Course Summary · 19 slides (8 min) | Full deep-polish run from outline, staged web research, and quantified style sheet to master recoloring and scripted generation |
-| 03 | [`examples/03-class-paper-reading/`](examples/03-class-paper-reading/) | Seminar Paper Reading · 16 slides (5+5 min) | Paper-selection gates, step-by-step reading prompts, v2 failure diagnosis & rebuild, and independent external AI review |
-| 04 | [`examples/04-team-research-report/`](examples/04-team-research-report/) | Team Topic Survey · 5 slides (5 min) | Multi-round research prompts plus complex information layouts (screening funnel, coverage matrix, timeline) |
-| 05 | [`examples/05-minimal-prompt-paper/`](examples/05-minimal-prompt-paper/) | Rapid Paper Talk · 11 slides (9-min turnaround) | Real baseline achievable with just 2 plain-language sentences — plus a mirror of typical AI layout flaws when de-AI rules are skipped |
-| 06 | [`examples/06-legacy-template-redesign/`](examples/06-legacy-template-redesign/) | Legacy Template Redesign · 5 layout archetypes | Strictly matching an older academic template's restrained visual language across 5 common research slide patterns |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/01-literature-group-meeting/">
+        <img src="examples/01-literature-group-meeting/images/07-final-overview-full.png" alt="01 Lab Group Meeting Paper Talk 10-slide overview" width="100%">
+      </a>
+      <br>
+      <strong>⭐ 01 · <a href="examples/01-literature-group-meeting/">Lab Group Meeting Paper Talk (10 slides · Flagship)</a></strong><br>
+      <sub>Context isolation + claim-first outline + title-only storyline + figure-first layout + on-demand citations</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/02-course-summary/">
+        <img src="examples/02-course-summary/images/overview.jpg" alt="02 Graduate Course Summary 19-slide overview" width="100%">
+      </a>
+      <br>
+      <strong>02 · <a href="examples/02-course-summary/">Graduate Course Summary (19 slides · 8 min)</a></strong><br>
+      <sub>Full deep-polish run from outline, staged web research, and quantified style sheet to scripted generation</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/03-class-paper-reading/">
+        <img src="examples/03-class-paper-reading/images/overview.jpg" alt="03 Seminar Paper Reading 16-slide overview" width="100%">
+      </a>
+      <br>
+      <strong>03 · <a href="examples/03-class-paper-reading/">Seminar Paper Reading (16 slides · 5+5 min)</a></strong><br>
+      <sub>Paper-selection gates, step-by-step reading prompts, v2 failure diagnosis & rebuild, and external AI review</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/04-team-research-report/">
+        <img src="examples/04-team-research-report/images/layout-02-coverage.png" alt="04 Team Topic Survey coverage matrix layout" width="100%">
+      </a>
+      <br>
+      <strong>04 · <a href="examples/04-team-research-report/">Team Topic Survey (5 slides · 5 min)</a></strong><br>
+      <sub>Multi-round research prompts plus complex information layouts (screening funnel, coverage matrix, timeline)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/05-minimal-prompt-paper/">
+        <img src="examples/05-minimal-prompt-paper/images/overview.jpg" alt="05 Rapid Paper Talk 11-slide overview" width="100%">
+      </a>
+      <br>
+      <strong>05 · <a href="examples/05-minimal-prompt-paper/">Rapid Paper Talk (11 slides · 9-min turnaround)</a></strong><br>
+      <sub>Real baseline from just 2 plain-language sentences — plus a mirror of typical flaws when de-AI rules are skipped</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/06-legacy-template-redesign/">
+        <img src="examples/06-legacy-template-redesign/images/overview.jpg" alt="06 Legacy Template Redesign 5 layout archetypes" width="100%">
+      </a>
+      <br>
+      <strong>06 · <a href="examples/06-legacy-template-redesign/">Legacy Template Redesign (5 layout archetypes)</a></strong><br>
+      <sub>Strictly matching an older academic template's restrained visual language across 5 common research slide patterns</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Project Structure
 
 ```text
-ai-report-ppt-github/
+ai-report-ppt/
 ├── README.md                              # Chinese README
 ├── README.en.md                           # English README
 ├── requirements.txt                       # Cross-platform Python dependencies

@@ -109,23 +109,71 @@ flowchart LR
 
 ## 案例画廊（6 个真实脱敏案例）
 
-所有案例均已完成隐私脱敏，不含 `.pptx`/`.pdf` 版权原件，完整收录过程文稿、前后对比图、成品总览图与参考脚本。详见 [examples/README.md](examples/README.md)。
+所有案例均已完成隐私脱敏，不含 `.pptx`/`.pdf` 版权原件；点击任意预览图或标题即可进入对应案例，查看完整过程文稿、前后对比图与参考脚本。完整导览见 [examples/README.md](examples/README.md)。
 
-| 编号 | 案例目录 | 场景 / 规模 | 核心看点 |
-|---|---|---|---|
-| **01** ⭐ | [`examples/01-literature-group-meeting/`](examples/01-literature-group-meeting/) | **大组会文献汇报 · 10 页（推荐首看 · 旗舰案例）** | 信息隔离 + 先立观点 + 只看标题串故事 + 原图优先 + 页底来源按需标注；含前后高清对比、反面教材与完整终稿脚本 |
-| 02 | [`examples/02-course-summary/`](examples/02-course-summary/) | 课程总结汇报 · 19 页（8 分钟） | 从架构定稿、分段联网检索、量化样式表到母版换色与脚本生成的重度打磨全流程 |
-| 03 | [`examples/03-class-paper-reading/`](examples/03-class-paper-reading/) | 课上文献汇报 · 16 页（5+5 分钟） | 选文硬门槛、一步一停精读提示词、v2 问题诊断推倒重来与外部 AI 独立评审 |
-| 04 | [`examples/04-team-research-report/`](examples/04-team-research-report/) | 团队专题调研 · 5 页（5 分钟） | 多轮联网调研提示词，以及筛选漏斗、研究覆盖矩阵与时间线类复杂版式落地 |
-| 05 | [`examples/05-minimal-prompt-paper/`](examples/05-minimal-prompt-paper/) | 极速文献汇报 · 11 页（9 分钟成稿） | 只用 2 句大白话提示词的真实下限，以及“未做去 AI 味”时的典型反面照镜子 |
-| 06 | [`examples/06-legacy-template-redesign/`](examples/06-legacy-template-redesign/) | 老模板复刻去 AI 味 · 5 页版式参考 | 严格复刻既有学术老模板视觉语言、零花哨装饰的 5 种高频科研页型骨架 |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/01-literature-group-meeting/">
+        <img src="examples/01-literature-group-meeting/images/07-final-overview-full.png" alt="01 大组会文献汇报 10 页终稿总览" width="100%">
+      </a>
+      <br>
+      <strong>⭐ 01 · <a href="examples/01-literature-group-meeting/">大组会文献汇报（10 页 · 旗舰案例）</a></strong><br>
+      <sub>信息隔离 + 先立观点 + 标题串故事 + 原图优先 + 页底来源按需标注；含前后对比、反面教材与完整脚本</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/02-course-summary/">
+        <img src="examples/02-course-summary/images/overview.jpg" alt="02 课程总结汇报 19 页成品总览" width="100%">
+      </a>
+      <br>
+      <strong>02 · <a href="examples/02-course-summary/">课程总结汇报（19 页 · 8 分钟）</a></strong><br>
+      <sub>从架构定稿、分段联网检索、量化样式表到母版换色与脚本生成的重度打磨全流程</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/03-class-paper-reading/">
+        <img src="examples/03-class-paper-reading/images/overview.jpg" alt="03 课上文献汇报 16 页成品总览" width="100%">
+      </a>
+      <br>
+      <strong>03 · <a href="examples/03-class-paper-reading/">课上文献汇报（16 页 · 5+5 分钟）</a></strong><br>
+      <sub>选文硬门槛、一步一停精读提示词、v2 问题诊断推倒重来与外部 AI 独立评审</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/04-team-research-report/">
+        <img src="examples/04-team-research-report/images/layout-02-coverage.png" alt="04 团队专题调研 研究覆盖矩阵版式" width="100%">
+      </a>
+      <br>
+      <strong>04 · <a href="examples/04-team-research-report/">团队专题调研（5 页 · 5 分钟）</a></strong><br>
+      <sub>多轮联网调研提示词，以及筛选漏斗、研究覆盖矩阵与时间线类复杂版式落地</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/05-minimal-prompt-paper/">
+        <img src="examples/05-minimal-prompt-paper/images/overview.jpg" alt="05 极速文献汇报 11 页成品总览" width="100%">
+      </a>
+      <br>
+      <strong>05 · <a href="examples/05-minimal-prompt-paper/">极速文献汇报（11 页 · 9 分钟成稿）</a></strong><br>
+      <sub>只用 2 句大白话提示词的真实下限，以及“未做去 AI 味”时的典型反面照镜子</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/06-legacy-template-redesign/">
+        <img src="examples/06-legacy-template-redesign/images/overview.jpg" alt="06 老模板复刻去 AI 味 5 页版式总览" width="100%">
+      </a>
+      <br>
+      <strong>06 · <a href="examples/06-legacy-template-redesign/">老模板复刻去 AI 味（5 页版式参考）</a></strong><br>
+      <sub>严格复刻既有学术老模板视觉语言、零花哨装饰的 5 种高频科研页型骨架</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## 项目结构总览
 
 ```text
-ai-report-ppt-github/
+ai-report-ppt/
 ├── README.md                              # 中文主站说明
 ├── README.en.md                           # English README
 ├── requirements.txt                       # 跨平台 Python 依赖
