@@ -70,17 +70,16 @@ pip install -r requirements.txt
 
 ---
 
-## Why Do Decks From This Workflow Look Human-Made?
+## Core Difference: How We Systematically Eliminate "AI Slop"
 
-Most AI slide generators either spit out uneditable flat images or drown your content in three-column cards, giant KPI boxes, and empty buzzwords. `ai-report-ppt` separates human editorial judgment from scripted slide engineering through 7 core rules:
+Most people assume "de-AI-ing" slides just means tweaking colors or deleting a few buzzwords. In practice, **AI slop leaks through four consecutive layers: context, storyline, prose, and visual layout**. `ai-report-ppt` builds four hard gates directly into the skill rules and automated QA scripts:
 
-1. **Active Context Isolation**: Never dump noisy, AI-bloated research transcripts into your slide-building context. Bring only distilled claims, raw numbers, and original figures into the deck session.
-2. **Claim First, Material Second**: Clarify *what you want to say* and *what the audience cares about* before touching layouts. Slides are visual anchors for your talk, not a copy-paste of your notes.
-3. **Title-Only Storyline Check**: Read only the slide titles from start to finish. If they don't form a coherent argument — and instead read like "Intro / Method / Results" labels — rebuild the outline.
-4. **No Mechanical "Intro–Method–Results" Slicing**: Follow the natural narrative of the work. Lead with the sharpest finding or original figure, fold in methods where needed, and cap each slide at **2–3 essential numbers**.
-5. **Context-Aware Claim Visibility**: For literature reviews or defenses, state your takeaway explicitly at the top of each slide; for routine lab updates, keep slides clean and let **selection, ordering, and figure scale** carry your judgment.
-6. **Footer Citations Only When Needed**: If the opening slide already identifies the paper or the final slide lists references, don't clutter every slide with gray `Source: ...` footers. Add per-slide citations only when mixing multiple external sources on the same slide.
-7. **Native Editable `.pptx` + Visual Self-Check**: Freeze the slide-by-slide Markdown first, generate native editable PowerPoint elements via Python scripts, render every slide to PNG, assemble an overview contact sheet, and run automated checks before handing the deck to you.
+| De-AI Layer | Typical "Instant-AI" Symptoms | How `ai-report-ppt` Fixes It | Reference Guide |
+|---|---|---|---|
+| **1. Context Isolation** | Feeding bloated, hype-heavy research chat logs straight into the slide session so the AI keeps mimicking that tone | **Active context isolation**: pass only distilled claims, raw data, and original figures; set a plain-spoken tone upfront ("just present the substance, not a show") | [01-content-and-storyline.md](skills/ai-report-ppt/references/01-content-and-storyline.md) |
+| **2. Storyline & Selection** | Mechanically slicing papers into "Intro–Method–Results", cramming scattered decimals, turning casual remarks into giant slogans | **Claim-first selection + title-only storyline check**: lead with the sharpest finding/figure, cap at **2–3 essential numbers per slide**, and in routine lab updates hide your point in selection & ordering rather than banners | [01-content-and-storyline.md](skills/ai-report-ppt/references/01-content-and-storyline.md) |
+| **3. Prose & Phrasing** | Cliché transitions ("not only... but also", "notably", "in summary"), hollow buzzwords, and defensive hedging sentences | **5-category de-AI editing + defensive-writing audit**: short action-driven phrases, concrete numbers instead of vague adjectives ("significant"), zero filler transitions | [02-writing-and-anti-ai.md](skills/ai-report-ppt/references/02-writing-and-anti-ai.md) |
+| **4. Visual Layout & QA** | Top color bars, corner badges, giant `01/02` web cards, 4-char blue colon subheadings, mechanical gray `Source:` footers on every slide | **Hard visual red lines + automated script audit**: zero decorative bars/badges/web lists; restrained 3-color palette, minimal centered cover, academic three-line tables, 55%–75% original figures, **on-demand footer citations**, plus `check_deck.py` scanning | [03-layout-and-style.md](skills/ai-report-ppt/references/03-layout-and-style.md) |
 
 ---
 
@@ -107,66 +106,36 @@ flowchart LR
 
 ---
 
-## Case Gallery (6 Real Anonymized Examples)
+## Selected Showcase Gallery
 
-All examples are anonymized and exclude copyrighted `.pptx`/`.pdf` originals. Click any preview image or title to inspect the full process notes, before/after comparisons, and build scripts. See [examples/README.md](examples/README.md).
+Four representative widescreen outputs with consistent visual proportions across distinct talk types (see the compact table below or [examples/README.md](examples/README.md) for all 6 anonymized cases, process notes, and build scripts):
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="examples/01-literature-group-meeting/">
-        <img src="examples/01-literature-group-meeting/images/07-final-overview-full.png" alt="01 Lab Group Meeting Paper Talk 10-slide overview" width="100%">
-      </a>
-      <br>
-      <strong>⭐ 01 · <a href="examples/01-literature-group-meeting/">Lab Group Meeting Paper Talk (10 slides · Flagship)</a></strong><br>
-      <sub>Context isolation + claim-first outline + title-only storyline + figure-first layout + on-demand citations</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="examples/02-course-summary/">
-        <img src="examples/02-course-summary/images/overview.jpg" alt="02 Graduate Course Summary 19-slide overview" width="100%">
-      </a>
-      <br>
-      <strong>02 · <a href="examples/02-course-summary/">Graduate Course Summary (19 slides · 8 min)</a></strong><br>
-      <sub>Full deep-polish run from outline, staged web research, and quantified style sheet to scripted generation</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="examples/03-class-paper-reading/">
-        <img src="examples/03-class-paper-reading/images/overview.jpg" alt="03 Seminar Paper Reading 16-slide overview" width="100%">
-      </a>
-      <br>
-      <strong>03 · <a href="examples/03-class-paper-reading/">Seminar Paper Reading (16 slides · 5+5 min)</a></strong><br>
-      <sub>Paper-selection gates, step-by-step reading prompts, v2 failure diagnosis & rebuild, and external AI review</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="examples/04-team-research-report/">
-        <img src="examples/04-team-research-report/images/layout-02-coverage.png" alt="04 Team Topic Survey coverage matrix layout" width="100%">
-      </a>
-      <br>
-      <strong>04 · <a href="examples/04-team-research-report/">Team Topic Survey (5 slides · 5 min)</a></strong><br>
-      <sub>Multi-round research prompts plus complex information layouts (screening funnel, coverage matrix, timeline)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="examples/05-minimal-prompt-paper/">
-        <img src="examples/05-minimal-prompt-paper/images/overview.jpg" alt="05 Rapid Paper Talk 11-slide overview" width="100%">
-      </a>
-      <br>
-      <strong>05 · <a href="examples/05-minimal-prompt-paper/">Rapid Paper Talk (11 slides · 9-min turnaround)</a></strong><br>
-      <sub>Real baseline from just 2 plain-language sentences — plus a mirror of typical flaws when de-AI rules are skipped</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="examples/06-legacy-template-redesign/">
-        <img src="examples/06-legacy-template-redesign/images/overview.jpg" alt="06 Legacy Template Redesign 5 layout archetypes" width="100%">
-      </a>
-      <br>
-      <strong>06 · <a href="examples/06-legacy-template-redesign/">Legacy Template Redesign (5 layout archetypes)</a></strong><br>
-      <sub>Strictly matching an older academic template's restrained visual language across 5 common research slide patterns</sub>
-    </td>
-  </tr>
-</table>
+### 1. Lab Group Meeting Paper Talk · Figure-First Content Slide (⭐ Flagship Case 01)
+[![01 Lab Group Meeting figure-first slide](examples/01-literature-group-meeting/images/04-final-paper-figure-slide.png)](examples/01-literature-group-meeting/)
+> Context isolation + claim-first storyline + figure-dominant layout + restrained 3-color palette + on-demand citations → [Inspect Case 01 & build script](examples/01-literature-group-meeting/)
+
+### 2. Seminar Paper Reading · 16-Slide Complete Overview (Case 03)
+[![03 Seminar Paper Reading 16-slide overview](examples/03-class-paper-reading/images/overview.jpg)](examples/03-class-paper-reading/)
+> Paper-selection gates + step-by-step reading prompts + v2 diagnosis & rebuild + independent external AI review → [Inspect Case 03 & build script](examples/03-class-paper-reading/)
+
+### 3. Rapid Paper Talk · Data Chart Highlight Slide (Case 05)
+[![05 Rapid Paper Talk data chart highlight](examples/05-minimal-prompt-paper/images/highlight-chart.jpg)](examples/05-minimal-prompt-paper/)
+> Clean data-chart slide built in a 9-minute turnaround with minimal prompts → [Inspect Case 05](examples/05-minimal-prompt-paper/)
+
+### 4. Legacy Template Redesign · Technical Roadmap Highlight Slide (Case 06)
+[![06 Legacy Template Redesign roadmap highlight](examples/06-legacy-template-redesign/images/highlight-roadmap.jpg)](examples/06-legacy-template-redesign/)
+> Strictly matching an older academic template's restrained visual language with zero decorative clutter → [Inspect Case 06](examples/06-legacy-template-redesign/)
+
+#### Quick Index of All 6 Anonymized Cases
+
+| # | Directory | Scenario & Scale | Highlights |
+|---|---|---|---|
+| **01** ⭐ | [`examples/01-literature-group-meeting/`](examples/01-literature-group-meeting/) | Lab Group Meeting · 10 slides (Flagship) | Context isolation, title-only storyline, figure-first layout, before/after & full script |
+| 02 | [`examples/02-course-summary/`](examples/02-course-summary/) | Graduate Course Summary · 19 slides (8 min) | Outline, staged web research, quantified style sheet & master recoloring |
+| 03 | [`examples/03-class-paper-reading/`](examples/03-class-paper-reading/) | Seminar Paper Reading · 16 slides (5+5 min) | Selection gates, reading prompts, v2 rebuild & external AI review |
+| 04 | [`examples/04-team-research-report/`](examples/04-team-research-report/) | Team Topic Survey · 5 slides (5 min) | Multi-round research prompts + funnel/matrix/timeline layouts |
+| 05 | [`examples/05-minimal-prompt-paper/`](examples/05-minimal-prompt-paper/) | Rapid Paper Talk · 11 slides (9 min) | 2-sentence baseline & un-de-AI'd anti-pattern comparison |
+| 06 | [`examples/06-legacy-template-redesign/`](examples/06-legacy-template-redesign/) | Legacy Template Redesign · 5 archetypes | Restrained academic template redesign across 5 common slide types |
 
 ---
 

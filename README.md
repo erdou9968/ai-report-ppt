@@ -70,17 +70,16 @@ pip install -r requirements.txt
 
 ---
 
-## 为什么这套工作流做出来的 PPT 像人做的？
+## 核心差异：我们到底是怎么系统化“去 AI 味”的？
 
-市面上大多数 AI 做 PPT 工具，要么输出无法修改的整页贴图，要么套着等大三栏卡片、巨型数字色块和“赋能/助力/全方位”的模板腔。`ai-report-ppt` 把人的汇报逻辑与脚本工程拆清，核心做对了 7 件事：
+大多数人以为“去 AI 味”只是换个配色或删几个词，但实战证明：**AI 味是从上下文、叙事逻辑、文字表达、版面视觉四个环节一路渗出来的**。`ai-report-ppt` 把去 AI 味拆成四道硬关卡，写进了每一阶段的规则与脚本巡检里：
 
-1. **主动信息隔离**：严禁把前期文献检索、闲聊调研里 AI 味极重的脏原文直接塞进做 PPT 的上下文；只提炼核心观点、原始数据与高清原图进入制作线程。
-2. **先立观点，再选材**：动笔前先回答“我要说什么”和“听众想听什么”，PPT 是服务表达的素材提醒，不是把文档逐段搬上屏的复读机。
-3. **只看标题连读成故事**：大纲自查铁律——只把每页标题顺着读一遍，必须能串成清晰逻辑线；只剩“方法 / 结果 / 讨论”类标签的一律推倒重写。
-4. **反“简介—方法—结果”硬拆八股**：顺着材料原有故事线推进，优先抛出最抓人的现象、发现或高清原图，再顺带补必要方法，每页只留 **2–3 个绕不开的关键数字**。
-5. **分场景处理观点外显 / 隐含**：专题综述与答辩可在页顶或要点句直接亮立场；日常组会与常规进度汇报则把观点藏在**选材取舍、顺序编排与主图放大**里，避免满屏口号标语。
-6. **页底来源按需标注**：开头已交代所讲文献或尾页已有参考文献表时，正文页默认不加满屏“来源：…”小灰字；仅当单页混用多源数据/政策且必须当页区分出处时才标注。
-7. **原生可编辑 `.pptx` + 跨平台渲染自检**：先定 Markdown 文稿，再用 Python 脚本按参照样式生成原生可编辑幻灯片，自动逐页渲染成 PNG、拼总览图并跑脚本巡检，修掉溢出、留白失衡与 AI 味后再交给人看。
+| 去味维度 | 典型 AI 味病灶（一眼假） | `ai-report-ppt` 的硬解法 | 对应细则 |
+|---|---|---|---|
+| **1. 上下文去味（源头隔离）** | 把前期文献调研、聊天总结里油腻浮夸的原文直接喂进做 PPT 对话，AI 顺着油腻调调继续写 | **主动信息隔离**：只把提炼干净的核心观点、原始数据和高清原图送进制作线程；开场一句大白话定调（“直接讲内容，不要搞成娱乐节目”） | [01-content-and-storyline.md](skills/ai-report-ppt/references/01-content-and-storyline.md) |
+| **2. 叙事与选材去味** | 机械硬拆“简介—方法—结果”八股、满屏零散精度数字、把随口想法放大成满屏口号标语 | **先立观点再选材 + 标题连读成故事**：顺着原故事线先抛最抓人的发现/原图，每页只留 **2–3 个关键数字**；日常组会把观点藏在选材和顺序里，不硬挂大标语 | [01-content-and-storyline.md](skills/ai-report-ppt/references/01-content-and-storyline.md) |
+| **3. 文字与句式去味** | 满屏“不仅……而且……/值得关注的是/综上所述/赋能/抓手”；堆砌空形容词和防御性假让步 | **五类 AI 味清理 + 防御性写作终审**：强制短句、动词驱动、事实说话，把“显著提升”改成具体数值，把空洞过渡句和自我防卫句直接砍掉 | [02-writing-and-anti-ai.md](skills/ai-report-ppt/references/02-writing-and-anti-ai.md) |
+| **4. 版面与视觉去味** | 顶边装饰彩条、右上角小标签、大号 `01/02` 网页风列表、四字蓝字冒号小标题、每页底部机械挂灰色“来源：…” | **版面去味硬红线 + 脚本巡检**：零装饰彩条/角标/网页列表；克制三色 + 极简白底居中封面 + 学术三线表 + 55%–75% 高清原图优先；**页底来源按实质必要性决定**，并用 `check_deck.py` 自动扫描溢出与 AI 套话 | [03-layout-and-style.md](skills/ai-report-ppt/references/03-layout-and-style.md) |
 
 ---
 
@@ -107,66 +106,36 @@ flowchart LR
 
 ---
 
-## 案例画廊（6 个真实脱敏案例）
+## 精选案例画廊
 
-所有案例均已完成隐私脱敏，不含 `.pptx`/`.pdf` 版权原件；点击任意预览图或标题即可进入对应案例，查看完整过程文稿、前后对比图与参考脚本。完整导览见 [examples/README.md](examples/README.md)。
+挑选 4 张不同场景、统一宽幅比例的代表性成品展示（完整 6 个脱敏案例的过程文稿、对比图与参考脚本见下方索引表或 [examples/README.md](examples/README.md)）：
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="examples/01-literature-group-meeting/">
-        <img src="examples/01-literature-group-meeting/images/07-final-overview-full.png" alt="01 大组会文献汇报 10 页终稿总览" width="100%">
-      </a>
-      <br>
-      <strong>⭐ 01 · <a href="examples/01-literature-group-meeting/">大组会文献汇报（10 页 · 旗舰案例）</a></strong><br>
-      <sub>信息隔离 + 先立观点 + 标题串故事 + 原图优先 + 页底来源按需标注；含前后对比、反面教材与完整脚本</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="examples/02-course-summary/">
-        <img src="examples/02-course-summary/images/overview.jpg" alt="02 课程总结汇报 19 页成品总览" width="100%">
-      </a>
-      <br>
-      <strong>02 · <a href="examples/02-course-summary/">课程总结汇报（19 页 · 8 分钟）</a></strong><br>
-      <sub>从架构定稿、分段联网检索、量化样式表到母版换色与脚本生成的重度打磨全流程</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="examples/03-class-paper-reading/">
-        <img src="examples/03-class-paper-reading/images/overview.jpg" alt="03 课上文献汇报 16 页成品总览" width="100%">
-      </a>
-      <br>
-      <strong>03 · <a href="examples/03-class-paper-reading/">课上文献汇报（16 页 · 5+5 分钟）</a></strong><br>
-      <sub>选文硬门槛、一步一停精读提示词、v2 问题诊断推倒重来与外部 AI 独立评审</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="examples/04-team-research-report/">
-        <img src="examples/04-team-research-report/images/layout-02-coverage.png" alt="04 团队专题调研 研究覆盖矩阵版式" width="100%">
-      </a>
-      <br>
-      <strong>04 · <a href="examples/04-team-research-report/">团队专题调研（5 页 · 5 分钟）</a></strong><br>
-      <sub>多轮联网调研提示词，以及筛选漏斗、研究覆盖矩阵与时间线类复杂版式落地</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="examples/05-minimal-prompt-paper/">
-        <img src="examples/05-minimal-prompt-paper/images/overview.jpg" alt="05 极速文献汇报 11 页成品总览" width="100%">
-      </a>
-      <br>
-      <strong>05 · <a href="examples/05-minimal-prompt-paper/">极速文献汇报（11 页 · 9 分钟成稿）</a></strong><br>
-      <sub>只用 2 句大白话提示词的真实下限，以及“未做去 AI 味”时的典型反面照镜子</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="examples/06-legacy-template-redesign/">
-        <img src="examples/06-legacy-template-redesign/images/overview.jpg" alt="06 老模板复刻去 AI 味 5 页版式总览" width="100%">
-      </a>
-      <br>
-      <strong>06 · <a href="examples/06-legacy-template-redesign/">老模板复刻去 AI 味（5 页版式参考）</a></strong><br>
-      <sub>严格复刻既有学术老模板视觉语言、零花哨装饰的 5 种高频科研页型骨架</sub>
-    </td>
-  </tr>
-</table>
+### 1. 大组会文献汇报 · 高清论文原图内容页（⭐ 01 号旗舰案例）
+[![01 大组会文献汇报 高清论文原图页](examples/01-literature-group-meeting/images/04-final-paper-figure-slide.png)](examples/01-literature-group-meeting/)
+> 信息隔离 + 先立观点 + 原图占视觉主体 + 克制三色 + 页底来源按需标注 → [查看 01 号完整案例与脚本](examples/01-literature-group-meeting/)
+
+### 2. 课上文献汇报 · 16 页完整成品总览（03 号案例）
+[![03 课上文献汇报 16 页成品总览](examples/03-class-paper-reading/images/overview.jpg)](examples/03-class-paper-reading/)
+> 选文硬门槛 + 一步一停精读 + v2 问题诊断推倒重来 + 外部 AI 评审 → [查看 03 号完整案例与脚本](examples/03-class-paper-reading/)
+
+### 3. 极速文献汇报 · 数据图表精选单页（05 号案例）
+[![05 极速文献汇报 数据图表精选页](examples/05-minimal-prompt-paper/images/highlight-chart.jpg)](examples/05-minimal-prompt-paper/)
+> 极简提示词 9 分钟成稿的数据图表页效果展示 → [查看 05 号完整案例](examples/05-minimal-prompt-paper/)
+
+### 4. 老模板复刻去 AI 味 · 技术路线精选单页（06 号案例）
+[![06 老模板复刻去 AI 味 技术路线页](examples/06-legacy-template-redesign/images/highlight-roadmap.jpg)](examples/06-legacy-template-redesign/)
+> 严格复刻学术老模板视觉语言、零花哨装饰的科研技术路线骨架 → [查看 06 号完整案例](examples/06-legacy-template-redesign/)
+
+#### 全部 6 个脱敏案例快速索引
+
+| 编号 | 案例目录 | 场景 / 规模 | 核心看点 |
+|---|---|---|---|
+| **01** ⭐ | [`examples/01-literature-group-meeting/`](examples/01-literature-group-meeting/) | 大组会文献汇报 · 10 页（旗舰） | 信息隔离、标题串故事、原图优先、去 AI 味前后对比与完整脚本 |
+| 02 | [`examples/02-course-summary/`](examples/02-course-summary/) | 课程总结汇报 · 19 页（8 分钟） | 架构定稿、分段联网检索、量化样式表与母版换色全流程 |
+| 03 | [`examples/03-class-paper-reading/`](examples/03-class-paper-reading/) | 课上文献汇报 · 16 页（5+5 分钟） | 选文门槛、精读提示词、v2 推倒重来与外部 AI 独立评审 |
+| 04 | [`examples/04-team-research-report/`](examples/04-team-research-report/) | 团队专题调研 · 5 页（5 分钟） | 多轮联网调研提示词，筛选漏斗/覆盖矩阵/时间线复杂版式 |
+| 05 | [`examples/05-minimal-prompt-paper/`](examples/05-minimal-prompt-paper/) | 极速文献汇报 · 11 页（9 分钟） | 2 句大白话提示词真实下限与未去 AI 味反面对照 |
+| 06 | [`examples/06-legacy-template-redesign/`](examples/06-legacy-template-redesign/) | 老模板复刻去 AI 味 · 5 页骨架 | 严格复刻既有学术模板的高频科研页型 |
 
 ---
 
