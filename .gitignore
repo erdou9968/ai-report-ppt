@@ -1,0 +1,21 @@
+# Presentation binaries (never publish paid/proprietary templates or raw decks)
+*.pptx
+*.ppt
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+
+# Private local release-check scripts (never commit)
+check_release.py
+*_private*
+
