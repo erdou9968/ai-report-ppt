@@ -136,7 +136,10 @@ def main():
 
     prs = Presentation(src)
     W, H = prs.slide_width, prs.slide_height
-    pngs = sorted(glob.glob(os.path.join(render, '*.png'))) if render else []
+    pngs = sorted(
+        glob.glob(os.path.join(render, '*.png')),
+        key=lambda p: [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', Path(p).name)],
+    ) if render else []
 
     rows, no_pic_run, issues_total = [], [], 0
     n = len(prs.slides)

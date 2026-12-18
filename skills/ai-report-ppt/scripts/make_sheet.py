@@ -9,6 +9,7 @@ import contextlib
 import glob
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 
@@ -23,6 +24,10 @@ def _configure_stdout():
             pass
 
 
+def _natural_key(path_str: str):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', Path(path_str).name)]
+
+
 def load_pages(src, stack):
     src_path = Path(src).resolve()
     if str(src_path).lower().endswith('.pdf'):
@@ -30,9 +35,9 @@ def load_pages(src, stack):
         tmp = stack.enter_context(tempfile.TemporaryDirectory(prefix="make_sheet_"))
         with pymupdf.open(str(src_path)) as doc:
             for i, p in enumerate(doc, 1):
-                p.get_pixmap(dpi=60).save(os.path.join(tmp, 's%02d.png' % i))
-        return sorted(glob.glob(os.path.join(tmp, '*.png')))
-    return sorted(glob.glob(os.path.join(str(src_path), '*.png')))
+                p.get_pixmap(dpi=60).save(os.path.join(tmp, 's%03d.png' % i))
+        return sorted(glob.glob(os.path.join(tmp, '*.png')), key=_natural_key)
+    return sorted(glob.glob(os.path.join(str(src_path), '*.png')), key=_natural_key)
 
 
 def font(bold, size):
@@ -56,7 +61,10 @@ def main():
     ap.add_argument("pages", nargs="?", default="", help="指定页码，逗号分隔，如 4,5,9（可选，默认全部）")
     args = ap.parse_args()
 
+    src_path = Path(args.src).resolve()
     out_path = Path(args.out).resolve()
+    if src_path.is_file() and out_path == src_path:
+        raise ValueError(f"输出路径不能与输入文件相同（防止覆盖原文件）: {src_path}")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     cols = args.cols
     title = args.title
@@ -65,6 +73,8 @@ def main():
         files = load_pages(args.src, stack)
         if not files:
             raise FileNotFoundError(f"未找到可用页面图片: {args.src}")
+        if any(Path(f).resolve() == out_path for f in files):
+            raise ValueError(f"输出路径不能覆盖输入源图片: {out_path}")
         nums = [int(x) for x in args.pages.split(',') if x.strip()] if args.pages else list(range(1, len(files) + 1))
         W = 640
         ims = []
@@ -87,7 +97,17 @@ def main():
         sheet.paste(im, (x, y))
         d.rectangle([x - 1, y - 1, x + W, y + H], outline='#999999')
         d.text((x, y + H + 2), '第 %d 页' % k, fill='#444444', font=font(False, 18))
-    sheet.save(str(out_path), quality=88)
+    ext = out_path.suffix or '.jpg'
+    fd, tmp_name = tempfile.mkstemp(prefix='.sheet_', suffix=ext, dir=str(out_path.parent))
+    os.close(fd)
+    tmp_out = Path(tmp_name)
+    try:
+        sheet.save(str(tmp_out), quality=88)
+        os.replace(str(tmp_out), str(out_path))
+    except Exception:
+        if tmp_out.exists():
+            tmp_out.unlink()
+        raise
     print(out_path, sheet.size)
 
 

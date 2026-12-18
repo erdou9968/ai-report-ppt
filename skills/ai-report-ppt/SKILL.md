@@ -158,7 +158,7 @@ python scripts/make_sheet.py render_out/ overview_v1.jpg
 python scripts/check_deck.py deck_v1.pptx render_out/
 
 # 3. 终稿压缩与导出 PDF 备份
-python scripts/compress_pptx.py deck_final.pptx deck_compressed.pptx --max-px 1800
+python scripts/compress_pptx.py deck_final.pptx deck_compressed.pptx --max-side 1800
 python scripts/export_pdf.py deck_compressed.pptx deck_final.pdf --backend auto
 ```
 
