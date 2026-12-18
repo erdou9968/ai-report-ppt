@@ -521,6 +521,8 @@ def export_pdf(pptx_path: str | Path, pdf_path: str | Path | None = None, backen
     if not src.is_file():
         raise FileNotFoundError(f"找不到输入 PPTX 文件: {src}")
     dst = Path(pdf_path).resolve() if pdf_path is not None else src.with_suffix(".pdf")
+    if src == dst:
+        raise ValueError(f"输出 PDF 路径不能与输入 PPTX 相同: {src}")
 
     runners = {
         "powerpoint": _export_pdf_powerpoint,
